@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPM HIMAPKO - Kotak Aspirasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+        .pko-red { color: #e11d48; }
+        .bg-pko-red { background-color: #e11d48; }
+        .section { display: none; }
+        .active { display: block; animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="text-gray-900">
+
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showSection('home')">
+                <div class="w-10 h-10 bg-pko-red rounded-xl flex items-center justify-center shadow-lg shadow-rose-200">
+                    <span class="text-white font-black text-xl">P</span>
+                </div>
+                <span class="font-extrabold text-xl tracking-tight">DPM <span class="text-pko-red">HIMAPKO</span></span>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="showSection('home')" class="text-sm font-semibold hover:text-pko-red transition">Home</button>
+                <button onclick="showSection('admin')" class="bg-black text-white px-5 py-2 rounded-full text-sm font-bold hover:scale-105 transition active:scale-95 shadow-lg">Admin</button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="section active py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">Suara Mahasiswa <br><span class="text-pko-red underline decoration-rose-200">Masa Depan PKO</span></h1>
+            <p class="text-gray-500 text-lg mb-10 max-w-2xl mx-auto">Sampaikan aspirasi, keluhan, atau saranmu secara langsung kepada DPM HIMAPKO secara aman dan transparan.</p>
+            <button onclick="showSection('aspirasi')" class="bg-pko-red text-white px-10 py-5 rounded-2xl font-black text-lg shadow-2xl shadow-rose-300 hover:-translate-y-1 transition">Tulis Aspirasi Sekarang</button>
+        </div>
+    </section>
+
+    <section id="aspirasi" class="section py-10 px-6">
+        <div class="max-w-xl mx-auto bg-white p-8 md:p-12 rounded-[2.5rem] shadow-2xl border border-gray-100 relative">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-extrabold mb-2 text-pko-red">Kotak Aspirasi</h2>
+                <p class="text-gray-400 text-sm italic">Data masuk otomatis ke database cloud.</p>
+            </div>
+            
+            <form action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSdSWpc30wLQA-kHAimhUltoGeruyyANt4LpmiLwOi96xXz_bQ/formResponse" 
+                  method="POST" id="realGoogleForm" target="hidden_iframe" class="space-y-6">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 mb-2 ml-1">Nama Mahasiswa</label>
+                    <input type="text" name="entry.1754213259" placeholder="Anonim (Boleh dikosongkan)" class="w-full p-4 bg-gray-50 border-2 border-gray-100 rounded-2xl outline-none focus:border-pko-red transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 mb-2 ml-1">Subjek</label>
+                    <input type="text" name="entry.1658969027" required placeholder="Contoh: Fasilitas Lapangan" class="w-full p-4 bg-gray-50 border-2 border-gray-100 rounded-2xl outline-none focus:border-pko-red transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 mb-2 ml-1">Pesan Aspirasi</label>
+                    <textarea name="entry.1748069440" required rows="4" placeholder="Apa yang ingin kamu sampaikan?" class="w-full p-4 bg-gray-50 border-2 border-gray-100 rounded-2xl outline-none focus:border-pko-red transition"></textarea>
+                </div>
+                <button type="submit" onclick="showSuccessMsg()" class="w-full bg-black text-white py-4 rounded-2xl font-bold hover:bg-pko-red transition shadow-xl">Kirim Aspirasi</button>
+            </form>
+            <div id="sentNotif" class="hidden mt-6 p-4 bg-green-50 border border-green-200 text-green-700 rounded-2xl text-center font-bold animate-bounce">
+                ✅ Berhasil terkirim ke Database!
+            </div>
+            <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+        </div>
+    </section>
+
+    <section id="admin" class="section py-20 px-6">
+        <div class="max-w-sm mx-auto bg-white p-10 rounded-[2.5rem] shadow-2xl border border-gray-100 text-center">
+            <h2 class="text-2xl font-black mb-6">Admin Dashboard</h2>
+            <input type="password" id="adminPass" placeholder="Password Admin" class="w-full p-4 bg-gray-50 border-2 border-gray-100 rounded-2xl outline-none focus:border-black mb-4 text-center">
+            <button onclick="checkLogin()" class="w-full bg-black text-white py-4 rounded-2xl font-bold hover:scale-105 transition">Login</button>
+        </div>
+    </section>
+
+    <section id="dashboard" class="section py-10 px-6">
+        <div class="max-w-6xl mx-auto bg-white rounded-[2.5rem] shadow-2xl border border-gray-100 overflow-hidden">
+            <div class="p-8 bg-black text-white flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-black flex items-center gap-2">
+                        <span class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
+                        Live Database
+                    </h2>
+                    <p class="text-gray-400 text-xs mt-1">Sinkronisasi otomatis aktif</p>
+                </div>
+                <button onclick="showSection('home')" class="bg-white/10 hover:bg-white/20 px-6 py-2 rounded-xl font-bold text-sm transition">Logout</button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="bg-gray-50 text-gray-400 uppercase text-[10px] font-black tracking-widest border-b">
+                            <th class="p-6">Timestamp</th>
+                            <th class="p-6">Nama</th>
+                            <th class="p-6">Subjek</th>
+                            <th class="p-6">Isi Aspirasi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableAspirasi">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // LINK CSV TERBARU KAMU
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTsGX48wswbUooIl03LERgrJ_IZFxiMufICkQEAzarKUEyJzD7YZSFqH_nzCV106lseDhcpEmpO4HKk/pub?gid=28549679&single=true&output=csv";
+
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showSuccessMsg() {
+            // Memberi waktu form untuk mengirim data sebelum reset
+            setTimeout(() => {
+                document.getElementById('realGoogleForm').reset();
+                document.getElementById('sentNotif').classList.remove('hidden');
+                setTimeout(() => document.getElementById('sentNotif').classList.add('hidden'), 5000);
+            }, 600);
+        }
+
+        async function checkLogin() {
+            const pass = document.getElementById('adminPass').value;
+            if (pass === 'dpmhimapko') {
+                showSection('dashboard');
+                await fetchSheetData();
+                // Refresh data otomatis setiap 20 detik saat di dashboard
+                setInterval(fetchSheetData, 20000);
+            } else {
+                alert("Password Salah!");
+            }
+        }
+
+        async function fetchSheetData() {
+            const table = document.getElementById('tableAspirasi');
+            
+            try {
+                // Gunakan cache buster (t=...) agar data selalu yang terbaru dari server
+                const response = await fetch(`${SHEET_CSV_URL}&t=${new Date().getTime()}`);
+                const data = await response.text();
+                
+                // Parsing baris CSV (split by newline)
+                const rows = data.split(/\r?\n/).filter(row => row.trim() !== "");
+                const content = rows.slice(1); // Buang baris header
+
+                if (content.length === 0) {
+                    table.innerHTML = `<tr><td colspan="4" class="p-10 text-center text-gray-400 italic">Belum ada data masuk.</td></tr>`;
+                    return;
+                }
+
+                // Render data (Urutan terbaru di atas)
+                table.innerHTML = content.reverse().map(row => {
+                    // Regex cerdas untuk memisahkan koma tapi mengabaikan koma di dalam teks bertanda kutip
+                    const cols = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+                    const cleanCols = cols.map(c => c.replace(/^"|"$/g, '').trim());
+
+                    return `
+                        <tr class="hover:bg-rose-50/50 border-b transition">
+                            <td class="p-6 text-[10px] text-gray-400 font-mono">${cleanCols[0] || '-'}</td>
+                            <td class="p-6 font-bold text-sm text-gray-800">${cleanCols[1] || 'Anonim'}</td>
+                            <td class="p-6 text-pko-red font-bold text-sm">${cleanCols[2] || '-'}</td>
+                            <td class="p-6 text-gray-600 text-sm leading-relaxed">${cleanCols[3] || '-'}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+            } catch (error) {
+                console.error("Error Syncing Data:", error);
+                table.innerHTML = `<tr><td colspan="4" class="p-10 text-center text-red-500 italic">Gagal menyambung ke database. Pastikan link CSV sudah benar.</td></tr>`;
+            }
+        }
+    </script>
+</body>
+</html>
